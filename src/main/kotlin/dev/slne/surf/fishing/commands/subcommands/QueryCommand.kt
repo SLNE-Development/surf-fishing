@@ -6,10 +6,10 @@ import dev.jorel.commandapi.kotlindsl.getValue
 import dev.jorel.commandapi.kotlindsl.locationArgument
 import dev.jorel.commandapi.kotlindsl.playerExecutor
 import dev.jorel.commandapi.kotlindsl.subcommand
-import dev.slne.surf.fishing.fish.utils.FishableCondition
+import dev.slne.surf.api.core.messages.adventure.buildText
+import dev.slne.surf.api.core.messages.adventure.sendText
+import dev.slne.surf.fishing.fish.FishableCondition
 import dev.slne.surf.fishing.utils.FishingPermissionRegistry
-import dev.slne.surf.surfapi.core.api.messages.adventure.buildText
-import dev.slne.surf.surfapi.core.api.messages.adventure.sendText
 import org.bukkit.Location
 
 fun CommandAPICommand.queryCommand() = subcommand("query") {
@@ -39,7 +39,7 @@ fun CommandAPICommand.queryCommand() = subcommand("query") {
         )
 
         player.sendText {
-            appendPrefix()
+            appendInfoPrefix()
             info("Querying information for ")
             variableValue("$x, $y, $z")
             info("...")

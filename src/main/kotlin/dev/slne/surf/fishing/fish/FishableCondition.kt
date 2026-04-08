@@ -1,4 +1,4 @@
-package dev.slne.surf.fishing.fish.utils
+package dev.slne.surf.fishing.fish
 
 import dev.slne.surf.fishing.utils.weather.WeatherType
 import it.unimi.dsi.fastutil.objects.ObjectSet
@@ -79,7 +79,7 @@ fun interface FishableCondition {
             }
         }
 
-        val TIME_RANGE: (LongRange, Boolean?) -> FishableCondition = { range, isDay ->
+        val TIME_RANGE: (LongProgression, Boolean?) -> FishableCondition = { range, isDay ->
             FishableCondition { _, _, _, _, time, _, _ ->
                 val start = range.first
                 val end = range.last
@@ -88,7 +88,7 @@ fun interface FishableCondition {
                 val inRange = if (start <= end) {
                     currentTime in start..end
                 } else {
-                    currentTime in start..23999L || currentTime in 0L..end
+                    currentTime !in (end + 1)..<start
                 }
 
                 inRange && (isDay == null || time.second == isDay)
@@ -188,6 +188,7 @@ fun interface FishableCondition {
                     storming -> WeatherType.RAIN
                     else -> WeatherType.CLEAR
                 }
+
                 val weatherDuration = when (weatherType) {
                     WeatherType.THUNDER -> thunderingFor
                     WeatherType.RAIN -> stormingFor
@@ -218,5 +219,4 @@ fun interface FishableCondition {
             }
         }
     }
-
 }

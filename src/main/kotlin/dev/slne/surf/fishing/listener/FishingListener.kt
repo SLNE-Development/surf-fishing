@@ -1,15 +1,14 @@
 package dev.slne.surf.fishing.listener
 
+import dev.slne.surf.api.core.messages.adventure.playSound
+import dev.slne.surf.api.core.messages.adventure.sendText
 import dev.slne.surf.fishing.fish.Fishes
-import dev.slne.surf.surfapi.core.api.messages.adventure.playSound
-import dev.slne.surf.surfapi.core.api.messages.adventure.sendText
 import org.bukkit.Sound
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerFishEvent
 
 object FishingListener : Listener {
-
     @EventHandler
     fun onPlayerFish(event: PlayerFishEvent) {
         if (event.state != PlayerFishEvent.State.CAUGHT_FISH) return
@@ -29,7 +28,7 @@ object FishingListener : Listener {
             }
         } else {
             player.sendText {
-                appendPrefix()
+                appendInfoPrefix()
 
                 info("Du hast ")
                 append(randomFish.displayName)
@@ -42,5 +41,4 @@ object FishingListener : Listener {
             }
         }
     }
-
 }

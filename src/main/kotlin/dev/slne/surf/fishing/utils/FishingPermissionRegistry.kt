@@ -1,13 +1,11 @@
 package dev.slne.surf.fishing.utils
 
-import dev.slne.surf.surfapi.bukkit.api.permission.PermissionRegistry
+import dev.slne.surf.api.paper.permission.PermissionRegistry
 
 object FishingPermissionRegistry : PermissionRegistry() {
+    private const val PREFIX = "surf.fishing"
+    private const val COMMAND_PREFIX = "$PREFIX.command"
 
-    private val PREFIX = "surf.fishing"
-    private val COMMAND_PREFIX = "$PREFIX.command"
-
-    val COMMAND_FISHING = "$COMMAND_PREFIX.fishing"
-    val COMMAND_QUERY = "$COMMAND_PREFIX.query"
-
+    val COMMAND_FISHING = create("$COMMAND_PREFIX.fishing")
+    val COMMAND_QUERY = create("$COMMAND_PREFIX.query")
 }

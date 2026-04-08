@@ -1,22 +1,21 @@
 package dev.slne.surf.fishing.fish
 
-import dev.slne.surf.fishing.fish.utils.FishRarity
-import dev.slne.surf.fishing.fish.utils.FishableCondition
-import dev.slne.surf.surfapi.bukkit.api.builder.buildLore
-import dev.slne.surf.surfapi.bukkit.api.builder.displayName
-import dev.slne.surf.surfapi.core.api.messages.adventure.buildText
+import dev.slne.surf.api.core.messages.builder.SurfComponentBuilder
+import dev.slne.surf.api.core.rarity.Rarity
+import dev.slne.surf.api.paper.builder.buildItem
+import dev.slne.surf.api.paper.builder.buildLore
+import dev.slne.surf.api.paper.builder.displayName
 import net.kyori.adventure.text.Component
 import org.bukkit.Material
 import org.bukkit.inventory.ItemStack
-import dev.slne.surf.surfapi.bukkit.api.builder.ItemStack as SurfItemStack
 
 fun fishableFish(
     name: String,
-    displayName: Component = buildText {
+    displayName: SurfComponentBuilder.() -> Unit = {
         primary(name)
     },
     lore: Component = Component.empty(),
-    rarity: FishRarity = FishRarity.COMMON,
+    rarity: Rarity = Rarity.COMMON,
     item: ItemStack = ItemStack(Material.COD),
     init: FishableFish.() -> Unit
 ): FishableFish {
@@ -29,14 +28,15 @@ fun fishableFish(
 
 abstract class FishableFish(
     override val name: String,
-    override val displayName: Component,
+    displayName: SurfComponentBuilder.() -> Unit,
     override val lore: Component,
-    override val rarity: FishRarity,
+    override val rarity: Rarity,
     private val rawItemStack: ItemStack,
 ) : Fishable {
+    override val displayName = SurfComponentBuilder.builder().apply(displayName).build()
 
     override val item: ItemStack
-        get() = SurfItemStack(rawItemStack.type, rawItemStack.amount) {
+        get() = buildItem(rawItemStack.type, rawItemStack.amount) {
             displayName(displayName)
 
             buildLore {
@@ -62,8 +62,6 @@ abstract class FishableFish(
     override var humidityCondition: FishableCondition = FishableCondition.ALWAYS
     override var weatherCondition: FishableCondition = FishableCondition.ALWAYS
     override var waterDepthCondition: FishableCondition = FishableCondition.ALWAYS
-
     override var locationCondition: FishableCondition = FishableCondition.ALWAYS
     override var biomeCondition: FishableCondition = FishableCondition.ALWAYS
-
 }

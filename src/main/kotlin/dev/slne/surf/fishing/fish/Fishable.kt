@@ -1,19 +1,17 @@
 package dev.slne.surf.fishing.fish
 
-import dev.slne.surf.fishing.fish.utils.FishRarity
-import dev.slne.surf.fishing.fish.utils.FishableCondition
+import dev.slne.surf.api.core.rarity.Rarity
 import net.kyori.adventure.text.Component
 import org.bukkit.Location
 import org.bukkit.inventory.ItemStack
 
 
 interface Fishable {
-
     val name: String
     val displayName: Component
     val lore: Component
 
-    val rarity: FishRarity
+    val rarity: Rarity
     val item: ItemStack
 
     var timeCondition: FishableCondition
@@ -39,5 +37,4 @@ interface Fishable {
         return timeConditionMet && temperatureConditionMet && humidityConditionMet &&
                 weatherConditionMet && waterDepthConditionMet && locationConditionMet && biomeConditionMet
     }
-
 }

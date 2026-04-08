@@ -1,31 +1,29 @@
 package dev.slne.surf.fishing.fish
 
-import dev.slne.surf.fishing.fish.utils.FishRarity
-import dev.slne.surf.fishing.fish.utils.FishableCondition
+import dev.slne.surf.api.core.messages.adventure.buildText
+import dev.slne.surf.api.core.rarity.Rarity
+import dev.slne.surf.api.core.util.mutableObjectSetOf
 import dev.slne.surf.fishing.utils.weather.WeatherType
-import dev.slne.surf.surfapi.core.api.messages.adventure.buildText
-import dev.slne.surf.surfapi.core.api.util.mutableObjectSetOf
 import org.bukkit.Location
 
 enum class Fishes(val fish: FishableFish) {
-
-    DEFAULT_FISH(fishableFish("Fisch", buildText {
+    DEFAULT_FISH(fishableFish("Fisch", {
         primary("Fisch")
     }) { }),
 
-    MOONLIGHT_FISH(fishableFish("Mondbeter", buildText {
+    MOONLIGHT_FISH(fishableFish("Mondbeter", {
         primary("Mondbeter")
     }, buildText {
 
-    }, FishRarity.EPIC) {
-        timeCondition = FishableCondition.TIME_RANGE(12000L..1000L, false)
+    }, Rarity.EPIC) {
+        timeCondition = FishableCondition.TIME_RANGE(12000L downTo 1000L, false)
     }),
 
-    RAINY_FISH(fishableFish("Regenfisch", buildText {
+    RAINY_FISH(fishableFish("Regenfisch", {
         primary("Regenfisch")
     }, buildText {
 
-    }, FishRarity.RARE) {
+    }, Rarity.RARE) {
         weatherCondition = FishableCondition.WEATHER(WeatherType.RAIN, null)
     });
 
