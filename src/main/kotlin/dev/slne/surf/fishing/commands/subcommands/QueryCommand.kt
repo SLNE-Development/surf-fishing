@@ -8,14 +8,14 @@ import dev.jorel.commandapi.kotlindsl.playerExecutor
 import dev.jorel.commandapi.kotlindsl.subcommand
 import dev.slne.surf.api.core.messages.adventure.buildText
 import dev.slne.surf.api.core.messages.adventure.sendText
-import dev.slne.surf.fishing.utils.FishingPermissionRegistry
 import dev.slne.surf.fishing.utils.Humidity
+import dev.slne.surf.fishing.utils.PermissionRegistry
 import dev.slne.surf.fishing.utils.Temperature
 import dev.slne.surf.fishing.utils.WeatherType
 import org.bukkit.Location
 
 fun CommandAPICommand.queryCommand() = subcommand("query") {
-    withPermission(FishingPermissionRegistry.COMMAND_QUERY)
+    withPermission(PermissionRegistry.COMMAND_QUERY)
 
     locationArgument("location", LocationType.BLOCK_POSITION, optional = true)
 

@@ -43,7 +43,7 @@ class FishableFish(
             }
             emptyLine()
             line {
-                variableKey("Rarity: ")
+                variableKey("Seltenheit: ")
                 append(rarity.displayName)
             }
         }
