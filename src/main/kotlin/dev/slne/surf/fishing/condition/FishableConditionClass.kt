@@ -2,6 +2,7 @@ package dev.slne.surf.fishing.condition
 
 import org.bukkit.block.Biome
 
+
 open class FishableConditionClass<L : Comparable<L>, T : FishableCondition<L>>(
     val conditionFactory: () -> T,
 ) {
@@ -9,10 +10,22 @@ open class FishableConditionClass<L : Comparable<L>, T : FishableCondition<L>>(
         put(Biome::class.java) { (it as Biome).key().asString() }
     }
 
+    private fun invokeValueMapper(obj: L): String {
+        val javaClass = obj.javaClass
+
+        valueMappers.forEach { (clazz, function) ->
+            if (clazz.isAssignableFrom(javaClass)) {
+                return function.invoke(obj)
+            }
+        }
+
+        return obj.toString()
+    }
+
     fun fromObject(obj: L): T {
         return conditionFactory().apply {
             predicate = { it == obj }
-            description = valueMappers[obj.javaClass]?.invoke(obj) ?: obj.toString()
+            description = invokeValueMapper(obj)
         }
     }
 
@@ -21,7 +34,7 @@ open class FishableConditionClass<L : Comparable<L>, T : FishableCondition<L>>(
             predicate = { it in array }
 
             description = array.joinToString(", ") {
-                valueMappers[it.javaClass]?.invoke(it) ?: it.toString()
+                invokeValueMapper(it)
             }
         }
     }
@@ -34,10 +47,10 @@ open class FishableConditionClass<L : Comparable<L>, T : FishableCondition<L>>(
             val end = range.endInclusive
 
             description = if (start == end) {
-                valueMappers[start.javaClass]?.invoke(start) ?: start.toString()
+                invokeValueMapper(start)
             } else {
-                val startStr = valueMappers[start.javaClass]?.invoke(start) ?: start.toString()
-                val endStr = valueMappers[end.javaClass]?.invoke(end) ?: end.toString()
+                val startStr = invokeValueMapper(start)
+                val endStr = invokeValueMapper(end)
 
                 "$startStr - $endStr"
             }
