@@ -5,7 +5,7 @@ import dev.slne.surf.fishing.condition.FishableConditionClass
 import org.bukkit.Location
 import org.bukkit.Material
 
-class WaterDepthCondition : FishableCondition<Int>() {
+class WaterDepthCondition : FishableCondition<Int>("Wassertiefe") {
     override fun isMet(location: Location): Boolean {
         val inWater = location.block.type == Material.WATER
         var waterDepth = 0

@@ -5,7 +5,7 @@ import dev.slne.surf.fishing.condition.FishableConditionClass
 import org.bukkit.Location
 import org.bukkit.World
 
-class EnvironmentCondition : FishableCondition<World.Environment>() {
+class EnvironmentCondition : FishableCondition<World.Environment>("Umgebung") {
     override fun isMet(location: Location): Boolean {
         val environment = location.world.environment
 

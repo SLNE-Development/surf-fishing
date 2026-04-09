@@ -2,7 +2,9 @@ package dev.slne.surf.fishing.condition
 
 import org.bukkit.Location
 
-abstract class FishableCondition<T> {
+abstract class FishableCondition<T>(
+    val name: String
+) {
     internal var predicate: (T) -> Boolean = { true }
 
     /**

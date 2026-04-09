@@ -5,7 +5,7 @@ import dev.slne.surf.fishing.condition.FishableConditionClass
 import dev.slne.surf.fishing.utils.Humidity
 import org.bukkit.Location
 
-class HumidityCondition : FishableCondition<Humidity>() {
+class HumidityCondition : FishableCondition<Humidity>("Luftfeuchtigkeit") {
     override fun isMet(location: Location): Boolean {
         val humidity = Humidity.fromLocation(location)
 

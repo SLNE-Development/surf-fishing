@@ -4,7 +4,7 @@ import dev.slne.surf.fishing.condition.FishableCondition
 import dev.slne.surf.fishing.condition.FishableConditionClass
 import org.bukkit.Location
 
-class NightCondition : FishableCondition<Boolean>() {
+class NightCondition : FishableCondition<Boolean>("Nacht") {
     override fun isMet(location: Location): Boolean {
         val isDay = !location.world.isDayTime
 

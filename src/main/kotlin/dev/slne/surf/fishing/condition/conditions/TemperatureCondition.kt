@@ -5,7 +5,7 @@ import dev.slne.surf.fishing.condition.FishableConditionClass
 import dev.slne.surf.fishing.utils.Temperature
 import org.bukkit.Location
 
-class TemperatureCondition : FishableCondition<Temperature>() {
+class TemperatureCondition : FishableCondition<Temperature>("Temperatur") {
     override fun isMet(location: Location): Boolean {
         val temperature = Temperature.fromLocation(location)
 

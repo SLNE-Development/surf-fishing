@@ -4,7 +4,7 @@ import dev.slne.surf.fishing.condition.FishableCondition
 import dev.slne.surf.fishing.condition.FishableConditionClass
 import org.bukkit.Location
 
-class TimeCondition : FishableCondition<Long>() {
+class TimeCondition : FishableCondition<Long>("Zeit") {
     override fun isMet(location: Location): Boolean {
         val time = location.world.time
 

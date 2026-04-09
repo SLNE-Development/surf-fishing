@@ -5,7 +5,7 @@ import dev.slne.surf.fishing.condition.FishableConditionClass
 import org.bukkit.Location
 import org.bukkit.block.Biome
 
-class BiomeCondition : FishableCondition<Biome>() {
+class BiomeCondition : FishableCondition<Biome>("Biom") {
     override fun isMet(location: Location): Boolean {
         val biome = location.world.getBiome(location)
 

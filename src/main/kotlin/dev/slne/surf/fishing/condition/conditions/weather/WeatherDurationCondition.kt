@@ -5,7 +5,7 @@ import dev.slne.surf.fishing.condition.FishableConditionClass
 import dev.slne.surf.fishing.utils.WeatherType
 import org.bukkit.Location
 
-class WeatherDurationCondition : FishableCondition<Int>() {
+class WeatherDurationCondition : FishableCondition<Int>("Wetterdauer") {
     override fun isMet(location: Location): Boolean {
         val world = location.world
         val weatherType = WeatherType.fromLocation(location)
