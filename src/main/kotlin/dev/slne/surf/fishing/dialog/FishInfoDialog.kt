@@ -48,10 +48,24 @@ object FishInfoDialog {
                     variableKey("Seltenheit: ".toSmallCaps())
                     append(fish.rarity.displayName)
 
+                    if (fish.conditions.isNotEmpty()) {
+                        appendNewline(2)
+                        variableKey("Bedingungen: ".toSmallCaps())
+                        appendNewline()
+
+                        for (condition in fish.conditions) {
+                            appendNewline()
+                            spacer(" • ")
+                            variableKey(condition.name)
+                            spacer(": ")
+                            variableValue(condition.description.ifEmpty { "—" })
+                        }
+                    }
+
                     if (fish.description.isNotEmpty()) {
                         appendNewline(2)
                         variableKey("Beschreibung: ".toSmallCaps())
-                        appendNewline()
+                        appendNewline(2)
                         append(fish.description)
                     }
                 }

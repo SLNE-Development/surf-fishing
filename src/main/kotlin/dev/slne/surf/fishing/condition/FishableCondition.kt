@@ -7,6 +7,10 @@ abstract class FishableCondition<T>(
 ) {
     internal var predicate: (T) -> Boolean = { true }
 
+    /** Human-readable description of what this condition requires (e.g. "NORMAL", "WARM_OCEAN"). */
+    var description: String = ""
+        internal set
+
     /**
      * Checks if the fishable condition is met.
      *
