@@ -11,11 +11,13 @@ import dev.slne.surf.api.paper.dialog.dialog
 import dev.slne.surf.api.paper.dialog.type
 import dev.slne.surf.fishing.fish.FishableFish
 import io.papermc.paper.dialog.Dialog
+import org.bukkit.entity.Player
 
 object FishInfoDialog {
-    fun create(
+    fun <T : DialogData> create(
         fish: FishableFish,
-        searchQuery: String? = null
+        data: T,
+        backAction: (Player, T) -> Unit
     ): Dialog = dialog {
         base {
             title {
@@ -62,7 +64,7 @@ object FishInfoDialog {
 
                 action {
                     playerCallback {
-                        it.showDialog(FishDialog.create(searchQuery))
+                        backAction(it, data)
                     }
                 }
             }

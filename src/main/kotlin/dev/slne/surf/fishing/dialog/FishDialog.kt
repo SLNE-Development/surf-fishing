@@ -13,7 +13,8 @@ import io.papermc.paper.dialog.Dialog
 import net.kyori.adventure.text.Component.text
 
 object FishDialog {
-    fun create(searchQuery: String? = null): Dialog = dialog {
+    fun create(data: FishDialogData): Dialog = dialog {
+        val searchQuery = data.searchQuery
         var fishSequence = Fishes.entries.asSequence().map { it.fish }
 
         if (searchQuery != null) {
@@ -27,7 +28,7 @@ object FishDialog {
         val actionButtons = fishSequence.sortedBy { fish ->
             fish.displayName.plain()
         }.map {
-            createActionButton(it, searchQuery)
+            createActionButton(it, data)
         }.toList()
 
         base {
@@ -71,7 +72,7 @@ object FishDialog {
 
     private fun createActionButton(
         fish: FishableFish,
-        searchQuery: String?,
+        data: FishDialogData
     ) = actionButton {
         val fishName = fish.displayName.plain()
 
@@ -84,7 +85,9 @@ object FishDialog {
 
         action {
             playerCallback {
-                it.showDialog(FishInfoDialog.create(fish, searchQuery))
+                it.showDialog(FishInfoDialog.create(fish, data, { player, data ->
+                    player.showDialog(create(data))
+                }))
             }
         }
     }
