@@ -92,9 +92,10 @@ object FishingListener : Listener {
             else conditionMatches.selectRandom().fish
         }
 
-        // Stage 3: Assign relative weights from mapRarity, with a minimum floor to avoid zero-weight entries
+        // Stage 3: Invert mapRarity weights so rarer fish are favored within the pool.
+        // e.g. COMMON(0.60) → 1/0.60 ≈ 1.67, EPIC(0.05) → 1/0.05 = 20.0
         val weightedPool = pool.map { entry ->
-            entry to mapRarity(entry.fish.rarity).coerceAtLeast(0.001)
+            entry to (1.0 / mapRarity(entry.fish.rarity).coerceAtLeast(0.001))
         }
         val totalWeight = weightedPool.sumOf { it.second }
 
