@@ -1,31 +1,16 @@
 package dev.slne.surf.fishing.utils
 
-import dev.slne.surf.api.core.messages.builder.SurfComponentBuilder
 import org.bukkit.Location
 
-typealias TemperatureArray = Array<Temperature>
-
 enum class Temperature(
-    displayName: SurfComponentBuilder.() -> Unit,
+    val displayName: String,
     val inTemperatureRange: (Double) -> Boolean
 ) {
-    FREEZING({
-        primary("Gefrierend")
-    }, { it < 0.2 }),
-    COLD({
-        primary("Kalt")
-    }, { it < 0.5 }),
-    TEMPERATE({
-        primary("Gemäßigt")
-    }, { it < 1.0 }),
-    WARM({
-        primary("Warm")
-    }, { it < 1.5 }),
-    HOT({
-        primary("Heiß")
-    }, { true });
-
-    val displayName = SurfComponentBuilder().apply(displayName).build()
+    FREEZING("Gefrierend", { it < 0.2 }),
+    COLD("Kalt", { it < 0.5 }),
+    TEMPERATE("Gemäßigt", { it < 1.0 }),
+    WARM("Warm", { it < 1.5 }),
+    HOT("Heiß", { true });
 
     companion object {
         fun fromLocation(location: Location): Temperature {

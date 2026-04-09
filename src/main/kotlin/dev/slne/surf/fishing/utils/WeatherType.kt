@@ -1,22 +1,13 @@
 package dev.slne.surf.fishing.utils
 
-import dev.slne.surf.api.core.messages.builder.SurfComponentBuilder
 import org.bukkit.Location
 
 enum class WeatherType(
-    displayName: SurfComponentBuilder.() -> Unit
+    val displayName: String,
 ) {
-    CLEAR({
-        primary("Klar")
-    }),
-    RAIN({
-        primary("Regen")
-    }),
-    THUNDER({
-        primary("Gewitter")
-    });
-
-    val displayName = SurfComponentBuilder.builder().apply(displayName).build()
+    CLEAR("Klar"),
+    RAIN("Regen"),
+    THUNDER("Gewitter");
 
     companion object {
         fun fromLocation(location: Location): WeatherType {

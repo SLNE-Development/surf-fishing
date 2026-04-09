@@ -69,11 +69,11 @@ object QueryDialog {
                     appendNewline()
 
                     variableKey("Temperatur: ".toSmallCaps())
-                    append(temperature.displayName)
+                    variableValue(temperature.displayName)
                     appendNewline()
 
                     variableKey("Feuchtigkeit: ".toSmallCaps())
-                    append(humidity.displayName)
+                    variableValue(humidity.displayName)
                     appendNewline()
 
                     variableKey("Tageszeit: ".toSmallCaps())
@@ -82,7 +82,7 @@ object QueryDialog {
                     appendNewline()
 
                     variableKey("Wetter: ".toSmallCaps())
-                    append(weatherType.displayName)
+                    variableValue(weatherType.displayName)
                     spacer(" (${weatherDuration}t)")
                     appendNewline(2)
 

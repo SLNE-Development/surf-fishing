@@ -1,5 +1,9 @@
 package dev.slne.surf.fishing.condition
 
+import dev.slne.surf.fishing.utils.Humidity
+import dev.slne.surf.fishing.utils.Temperature
+import dev.slne.surf.fishing.utils.WeatherType
+import org.bukkit.World
 import org.bukkit.block.Biome
 
 
@@ -8,9 +12,24 @@ open class FishableConditionClass<L : Comparable<L>, T : FishableCondition<L>>(
 ) {
     private val valueMappers = mutableMapOf<Class<*>, (L) -> String>().apply {
         put(Biome::class.java) { (it as Biome).key().asString() }
+        put(Humidity::class.java) { (it as Humidity).displayName }
+        put(Temperature::class.java) { (it as Temperature).displayName }
+        put(WeatherType::class.java) { (it as WeatherType).displayName }
+        put(World.Environment::class.java) {
+            when (it as World.Environment) {
+                World.Environment.NORMAL -> "Overworld"
+                World.Environment.NETHER -> "Nether"
+                World.Environment.THE_END -> "End"
+                World.Environment.CUSTOM -> "Benutzerdefiniert"
+            }
+        }
     }
 
     private fun invokeValueMapper(obj: L): String {
+        if (obj is Boolean) {
+            return if (obj) "Ja" else "Nein"
+        }
+
         val javaClass = obj.javaClass
 
         valueMappers.forEach { (clazz, function) ->
