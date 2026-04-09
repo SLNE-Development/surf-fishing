@@ -1,0 +1,16 @@
+package dev.slne.surf.fishing.condition
+
+import org.bukkit.Location
+
+abstract class FishableCondition<T> {
+    internal var predicate: (T) -> Boolean = { true }
+
+    /**
+     * Checks if the fishable condition is met.
+     *
+     * @param location The location where the condition is being checked.
+     *
+     * @return True if the condition is met, false otherwise.
+     */
+    abstract fun isMet(location: Location): Boolean
+}

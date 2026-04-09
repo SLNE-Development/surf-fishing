@@ -8,8 +8,10 @@ import dev.jorel.commandapi.kotlindsl.playerExecutor
 import dev.jorel.commandapi.kotlindsl.subcommand
 import dev.slne.surf.api.core.messages.adventure.buildText
 import dev.slne.surf.api.core.messages.adventure.sendText
-import dev.slne.surf.fishing.fish.FishableCondition
 import dev.slne.surf.fishing.utils.FishingPermissionRegistry
+import dev.slne.surf.fishing.utils.Humidity
+import dev.slne.surf.fishing.utils.Temperature
+import dev.slne.surf.fishing.utils.WeatherType
 import org.bukkit.Location
 
 fun CommandAPICommand.queryCommand() = subcommand("query") {
@@ -23,19 +25,32 @@ fun CommandAPICommand.queryCommand() = subcommand("query") {
         val playerLocation = player.location
         val finalLocation = location ?: playerLocation
 
-        val helper = FishableCondition.ConditionHelper.fromLocation(finalLocation)
         val x = finalLocation.blockX
         val y = finalLocation.blockY
         val z = finalLocation.blockZ
 
+        val world = finalLocation.world
+        val biome = world.getBiome(finalLocation)
+
+        val temperature = Temperature.fromLocation(finalLocation)
+        val humidity = Humidity.fromLocation(finalLocation)
+        val time = world.time
+        val isDay = world.isDayTime
+        val weatherType = WeatherType.fromLocation(finalLocation)
+        val weatherDuration = when (weatherType) {
+            WeatherType.CLEAR -> world.clearWeatherDuration
+            WeatherType.RAIN -> world.weatherDuration
+            WeatherType.THUNDER -> world.thunderDuration
+        }
+
         val map = mapOf(
-            "Biome" to helper.biome.toString(),
-            "Temperature" to String.format("%.2f", helper.temperature),
-            "Humidity" to String.format("%.2f", helper.humidity),
-            "Time" to helper.time.first.toString(),
-            "Is Day" to helper.time.second.toString(),
-            "Weather" to helper.weather.first.name,
-            "Weather Duration" to helper.weather.second.toString(),
+            "Biome" to biome.key.asString(),
+            "Temperature" to temperature.name,
+            "Humidity" to humidity.name,
+            "Time" to time.toString(),
+            "Is Day" to isDay.toString(),
+            "Weather" to weatherType.name,
+            "Weather Duration" to weatherDuration.toString(),
         )
 
         player.sendText {

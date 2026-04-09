@@ -1,67 +1,55 @@
 package dev.slne.surf.fishing.fish
 
-import dev.slne.surf.api.core.messages.builder.SurfComponentBuilder
 import dev.slne.surf.api.core.rarity.Rarity
-import dev.slne.surf.api.paper.builder.buildItem
+import dev.slne.surf.api.paper.builder.LoreBuilder
 import dev.slne.surf.api.paper.builder.buildLore
 import dev.slne.surf.api.paper.builder.displayName
-import net.kyori.adventure.text.Component
-import org.bukkit.Material
+import dev.slne.surf.fishing.condition.FishableCondition
+import dev.slne.surf.fishing.fishable.Fishable
 import org.bukkit.inventory.ItemStack
 
-fun fishableFish(
+class FishableFish(
     name: String,
-    displayName: SurfComponentBuilder.() -> Unit = {
-        primary(name)
-    },
-    lore: Component = Component.empty(),
-    rarity: Rarity = Rarity.COMMON,
-    item: ItemStack = ItemStack(Material.COD),
-    init: FishableFish.() -> Unit
-): FishableFish {
-    return object : FishableFish(name, displayName, lore, rarity, item) {
-        init {
-            this.init()
-        }
-    }
-}
+    val cleverName: String,
+    description: LoreBuilder.() -> Unit = {},
+    rarity: Rarity,
+    itemStack: ItemStack,
+    vararg conditions: FishableCondition<*>,
+) : Fishable(
+    name = name,
+    description = description,
+    rarity = rarity,
+    conditions = conditions
+) {
+    val itemStack = itemStack.apply {
+        displayName(displayName)
 
-abstract class FishableFish(
-    override val name: String,
-    displayName: SurfComponentBuilder.() -> Unit,
-    override val lore: Component,
-    override val rarity: Rarity,
-    private val rawItemStack: ItemStack,
-) : Fishable {
-    override val displayName = SurfComponentBuilder.builder().apply(displayName).build()
+        val description = LoreBuilder().apply(description).build()
 
-    override val item: ItemStack
-        get() = buildItem(rawItemStack.type, rawItemStack.amount) {
-            displayName(displayName)
-
-            buildLore {
+        buildLore {
+            emptyLine()
+            if (description.isNotEmpty()) {
                 line {
-                    append(this@FishableFish.lore)
+                    append(description)
                 }
-
-                line { }
-                line {
-                    spacer("-".repeat(10))
-                }
-                line { }
-
-                line {
-                    variableKey("Rarity: ")
-                    append(this@FishableFish.rarity.displayName)
-                }
+                emptyLine()
+            }
+            line {
+                spacer("-".repeat(10))
+            }
+            emptyLine()
+            line {
+                spacer(cleverName)
+            }
+            emptyLine()
+            line {
+                variableKey("Rarity: ")
+                append(rarity.displayName)
             }
         }
+    }
 
-    override var timeCondition: FishableCondition = FishableCondition.ALWAYS
-    override var temperatureCondition: FishableCondition = FishableCondition.ALWAYS
-    override var humidityCondition: FishableCondition = FishableCondition.ALWAYS
-    override var weatherCondition: FishableCondition = FishableCondition.ALWAYS
-    override var waterDepthCondition: FishableCondition = FishableCondition.ALWAYS
-    override var locationCondition: FishableCondition = FishableCondition.ALWAYS
-    override var biomeCondition: FishableCondition = FishableCondition.ALWAYS
+    override fun toString(): String {
+        return "FishableFish(cleverName='$cleverName', itemStack=$itemStack) ${super.toString()}"
+    }
 }

@@ -1,48 +1,44 @@
+@file:Suppress("UnstableApiUsage")
+
 package dev.slne.surf.fishing.fish
 
-import dev.slne.surf.api.core.messages.adventure.buildText
-import dev.slne.surf.api.core.rarity.Rarity
-import dev.slne.surf.api.core.util.mutableObjectSetOf
-import dev.slne.surf.fishing.utils.weather.WeatherType
+import dev.slne.surf.fishing.condition.conditions.weather.WeatherTypeCondition
+import dev.slne.surf.fishing.utils.WeatherType
 import org.bukkit.Location
+import org.bukkit.inventory.ItemType
 
-enum class Fishes(val fish: FishableFish) {
-    DEFAULT_FISH(fishableFish("Fisch", {
-        primary("Fisch")
-    }) { }),
+enum class Fishes(
+    val fish: FishableFish,
+    val defaultFish: Boolean = false,
+) {
+    COD(fishableFish {
+        name = "Kabeljau"
+        cleverName = "Gadus morhua"
 
-    MOONLIGHT_FISH(fishableFish("Mondbeter", {
-        primary("Mondbeter")
-    }, buildText {
+        itemStack(ItemType.COD) {}
+    }, true),
+    SALMON(fishableFish {
+        name = "Lachs"
+        cleverName = "Gadus Salmo"
 
-    }, Rarity.EPIC) {
-        timeCondition = FishableCondition.TIME_RANGE(12000L downTo 1000L, false)
-    }),
+        itemStack(ItemType.SALMON) {}
+    }, true),
+    RAIN_FISH(fishableFish {
+        name = "Regenfisch"
+        cleverName = "Gadus Pluvia"
 
-    RAINY_FISH(fishableFish("Regenfisch", {
-        primary("Regenfisch")
-    }, buildText {
+        itemStack(ItemType.ACACIA_BOAT) {}
 
-    }, Rarity.RARE) {
-        weatherCondition = FishableCondition.WEATHER(WeatherType.RAIN, null)
+        addCondition(WeatherTypeCondition.fromObject(WeatherType.RAIN))
     });
 
     companion object {
         fun randomFish(location: Location): FishableFish {
-            val meetsConditions = mutableObjectSetOf<Fishes>()
-
-            entries.filterNot { it == DEFAULT_FISH }.forEach { fish ->
-                if (fish.fish.meetsConditions(location)) {
-                    meetsConditions.add(fish)
-                }
+            val meetsConditions = entries.filter { fish ->
+                fish.fish.meetsConditions(location)
             }
 
-            return if (meetsConditions.isNotEmpty()) {
-                meetsConditions.random().fish
-            } else {
-                DEFAULT_FISH.fish
-            }
+            return meetsConditions.random().fish
         }
     }
-
 }
