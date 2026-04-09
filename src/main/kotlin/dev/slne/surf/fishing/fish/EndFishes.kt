@@ -11,7 +11,7 @@ enum class EndFishes(
     override val fish: FishableFish,
     override val defaultFish: Boolean = false,
 ) : FishEntry {
-    ENDERFISCH(fishableFish {
+    ENDER_FISH(fishableFish {
         name = "Enderfisch"
         cleverName = "Ender piscis"
         rarity = Rarity.COMMON
@@ -19,7 +19,7 @@ enum class EndFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.THE_END))
     }, true),
 
-    CHORSLUCKER(fishableFish {
+    CHORUS_SWALLOWER(fishableFish {
         name = "Chorschlucker"
         cleverName = "Chorus piscis"
         rarity = Rarity.UNCOMMON
@@ -27,7 +27,7 @@ enum class EndFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.THE_END))
     }),
 
-    VOIDFISCH(fishableFish {
+    VOID_FISH(fishableFish {
         name = "Voidfisch"
         cleverName = "Vacuum piscis"
         rarity = Rarity.RARE
@@ -35,7 +35,7 @@ enum class EndFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.THE_END))
     }),
 
-    SHULKERFISCH(fishableFish {
+    SHULKER_FISH(fishableFish {
         name = "Shulkerfisch"
         cleverName = "Shulker piscis"
         rarity = Rarity.EPIC
@@ -43,7 +43,7 @@ enum class EndFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.THE_END))
     }),
 
-    ENDERDRACHE(fishableFish {
+    ENDER_DRAGON_FISH(fishableFish {
         name = "Enderdrachenfisch"
         cleverName = "Draco ender"
         rarity = Rarity.LEGENDARY
@@ -51,7 +51,7 @@ enum class EndFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.THE_END))
     }),
 
-    ENDKOENIG(fishableFish {
+    END_KING(fishableFish {
         name = "Endkönig"
         cleverName = "Rex finis"
         rarity = Rarity.MYTHIC
@@ -59,4 +59,3 @@ enum class EndFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.THE_END))
     });
 }
-

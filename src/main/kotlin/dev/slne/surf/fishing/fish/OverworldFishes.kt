@@ -24,7 +24,7 @@ enum class OverworldFishes(
     // COMMON — default fish (always catchable in overworld)
     // ========================================================================
 
-    KABELJAU(fishableFish {
+    COD(fishableFish {
         name = "Kabeljau"
         cleverName = "Gadus morhua"
         rarity = Rarity.COMMON
@@ -32,7 +32,7 @@ enum class OverworldFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
     }, true),
 
-    LACHS(fishableFish {
+    SALMON(fishableFish {
         name = "Lachs"
         cleverName = "Salmo salar"
         rarity = Rarity.COMMON
@@ -40,7 +40,7 @@ enum class OverworldFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
     }, true),
 
-    HERING(fishableFish {
+    HERRING(fishableFish {
         name = "Hering"
         cleverName = "Clupea harengus"
         rarity = Rarity.COMMON
@@ -48,7 +48,7 @@ enum class OverworldFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
     }, true),
 
-    MAKRELE(fishableFish {
+    MACKEREL(fishableFish {
         name = "Makrele"
         cleverName = "Scomber scombrus"
         rarity = Rarity.COMMON
@@ -64,7 +64,7 @@ enum class OverworldFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
     }, true),
 
-    FORELLE(fishableFish {
+    TROUT(fishableFish {
         name = "Forelle"
         cleverName = "Salmo trutta"
         rarity = Rarity.COMMON
@@ -76,7 +76,7 @@ enum class OverworldFishes(
     // COMMON — with time/temperature conditions
     // ========================================================================
 
-    BARSCH(fishableFish {
+    PERCH(fishableFish {
         name = "Barsch"
         cleverName = "Perca fluviatilis"
         rarity = Rarity.COMMON
@@ -85,7 +85,7 @@ enum class OverworldFishes(
         addCondition(DayCondition.fromObject(true))
     }),
 
-    KARPFEN(fishableFish {
+    CARP(fishableFish {
         name = "Karpfen"
         cleverName = "Cyprinus carpio"
         rarity = Rarity.COMMON
@@ -95,7 +95,7 @@ enum class OverworldFishes(
         addCondition(TemperatureCondition.fromObject(Temperature.TEMPERATE))
     }),
 
-    WELS(fishableFish {
+    CATFISH(fishableFish {
         name = "Wels"
         cleverName = "Silurus glanis"
         rarity = Rarity.COMMON
@@ -117,7 +117,7 @@ enum class OverworldFishes(
     // UNCOMMON
     // ========================================================================
 
-    THUNFISCH(fishableFish {
+    TUNA(fishableFish {
         name = "Thunfisch"
         cleverName = "Thunnus thynnus"
         rarity = Rarity.UNCOMMON
@@ -125,7 +125,7 @@ enum class OverworldFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
     }),
 
-    DORADE(fishableFish {
+    GILT_HEAD_BREAM(fishableFish {
         name = "Dorade"
         cleverName = "Sparus aurata"
         rarity = Rarity.UNCOMMON
@@ -134,7 +134,7 @@ enum class OverworldFishes(
         addCondition(TemperatureCondition.fromObject(Temperature.WARM))
     }),
 
-    STINT(fishableFish {
+    SMELT(fishableFish {
         name = "Stint"
         cleverName = "Osmerus eperlanus"
         rarity = Rarity.UNCOMMON
@@ -143,7 +143,7 @@ enum class OverworldFishes(
         addCondition(TemperatureCondition.fromObject(Temperature.COLD))
     }),
 
-    AESCHE(fishableFish {
+    GRAYLING(fishableFish {
         name = "Äsche"
         cleverName = "Thymallus thymallus"
         rarity = Rarity.UNCOMMON
@@ -152,7 +152,7 @@ enum class OverworldFishes(
         addCondition(TemperatureCondition.fromObject(Temperature.COLD))
     }),
 
-    ROTBARSCH(fishableFish {
+    REDFISH(fishableFish {
         name = "Rotbarsch"
         cleverName = "Sebastes marinus"
         rarity = Rarity.UNCOMMON
@@ -160,7 +160,7 @@ enum class OverworldFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
     }),
 
-    SCHOLLE(fishableFish {
+    PLAICE(fishableFish {
         name = "Scholle"
         cleverName = "Pleuronectes platessa"
         rarity = Rarity.UNCOMMON
@@ -168,7 +168,7 @@ enum class OverworldFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
     }),
 
-    FLUNDER(fishableFish {
+    FLOUNDER(fishableFish {
         name = "Flunder"
         cleverName = "Platichthys flesus"
         rarity = Rarity.UNCOMMON
@@ -176,7 +176,7 @@ enum class OverworldFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
     }),
 
-    BRASSE(fishableFish {
+    BREAM(fishableFish {
         name = "Brasse"
         cleverName = "Abramis brama"
         rarity = Rarity.UNCOMMON
@@ -185,7 +185,7 @@ enum class OverworldFishes(
         addCondition(DayCondition.fromObject(true))
     }),
 
-    REGENFISCH(fishableFish {
+    RAIN_FISH(fishableFish {
         name = "Regenfisch"
         cleverName = "Gadus pluvia"
         rarity = Rarity.UNCOMMON
@@ -194,7 +194,7 @@ enum class OverworldFishes(
         addCondition(WeatherTypeCondition.fromObject(WeatherType.RAIN))
     }),
 
-    STURMFISCH(fishableFish {
+    STORM_FISH(fishableFish {
         name = "Sturmfisch"
         cleverName = "Tempestas piscis"
         rarity = Rarity.UNCOMMON
@@ -207,7 +207,7 @@ enum class OverworldFishes(
     // RARE
     // ========================================================================
 
-    SCHWERTFISCH(fishableFish {
+    SWORDFISH(fishableFish {
         name = "Schwertfisch"
         cleverName = "Xiphias gladius"
         rarity = Rarity.RARE
@@ -215,7 +215,7 @@ enum class OverworldFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
     }),
 
-    HECHT(fishableFish {
+    PIKE(fishableFish {
         name = "Hecht"
         cleverName = "Esox lucius"
         rarity = Rarity.RARE
@@ -224,7 +224,7 @@ enum class OverworldFishes(
         addCondition(NightCondition.fromObject(true))
     }),
 
-    SEEBARSCH(fishableFish {
+    SEA_BASS(fishableFish {
         name = "Seebarsch"
         cleverName = "Dicentrarchus labrax"
         rarity = Rarity.RARE
@@ -232,7 +232,7 @@ enum class OverworldFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
     }),
 
-    STEINBUTT(fishableFish {
+    TURBOT(fishableFish {
         name = "Steinbutt"
         cleverName = "Scophthalmus maximus"
         rarity = Rarity.RARE
@@ -240,7 +240,7 @@ enum class OverworldFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
     }),
 
-    HEILBUTT(fishableFish {
+    HALIBUT(fishableFish {
         name = "Heilbutt"
         cleverName = "Hippoglossus hippoglossus"
         rarity = Rarity.RARE
@@ -249,7 +249,7 @@ enum class OverworldFishes(
         addCondition(TemperatureCondition.fromObject(Temperature.COLD))
     }),
 
-    TINTENFISCH(fishableFish {
+    SQUID(fishableFish {
         name = "Tintenfisch"
         cleverName = "Loligo vulgaris"
         rarity = Rarity.RARE
@@ -258,7 +258,7 @@ enum class OverworldFishes(
         addCondition(NightCondition.fromObject(true))
     }),
 
-    MONDFISCH(fishableFish {
+    OCEAN_SUNFISH(fishableFish {
         name = "Mondfisch"
         cleverName = "Mola mola"
         rarity = Rarity.RARE
@@ -267,7 +267,7 @@ enum class OverworldFishes(
         addCondition(DayCondition.fromObject(true))
     }),
 
-    FEUERFISCH(fishableFish {
+    LIONFISH(fishableFish {
         name = "Feuerfisch"
         cleverName = "Pterois volitans"
         rarity = Rarity.RARE
@@ -276,7 +276,7 @@ enum class OverworldFishes(
         addCondition(TemperatureCondition.fromObject(Temperature.WARM))
     }),
 
-    WUESTENFISCH(fishableFish {
+    DESERT_FISH(fishableFish {
         name = "Wüstenfisch"
         cleverName = "Aridus piscis"
         rarity = Rarity.RARE
@@ -286,7 +286,7 @@ enum class OverworldFishes(
         addCondition(HumidityCondition.fromObject(Humidity.ARID))
     }),
 
-    TROPENFISCH(fishableFish {
+    TROPICAL_FISH(fishableFish {
         name = "Tropenfisch"
         cleverName = "Tropicalis piscis"
         rarity = Rarity.RARE
@@ -296,7 +296,7 @@ enum class OverworldFishes(
         addCondition(HumidityCondition.fromObject(Humidity.HUMID))
     }),
 
-    EISFISCH(fishableFish {
+    ICEFISH(fishableFish {
         name = "Eisfisch"
         cleverName = "Glacialis piscis"
         rarity = Rarity.RARE
@@ -305,7 +305,7 @@ enum class OverworldFishes(
         addCondition(TemperatureCondition.fromObject(Temperature.FREEZING))
     }),
 
-    DSCHUNGELFISCH(fishableFish {
+    JUNGLE_FISH(fishableFish {
         name = "Dschungelfisch"
         cleverName = "Silva piscis"
         rarity = Rarity.RARE
@@ -319,7 +319,7 @@ enum class OverworldFishes(
     // EPIC
     // ========================================================================
 
-    GLITZERFISCH(fishableFish {
+    GLITTER_FISH(fishableFish {
         name = "Glitzerfisch"
         cleverName = "Splendidus piscis"
         rarity = Rarity.EPIC
@@ -329,7 +329,7 @@ enum class OverworldFishes(
         addCondition(WeatherTypeCondition.fromObject(WeatherType.CLEAR))
     }),
 
-    SCHATTENFISCH(fishableFish {
+    SHADOW_FISH(fishableFish {
         name = "Schattenfisch"
         cleverName = "Umbra piscis"
         rarity = Rarity.EPIC
@@ -338,7 +338,7 @@ enum class OverworldFishes(
         addCondition(NightCondition.fromObject(true))
     }),
 
-    TIEFSEEFISCH(fishableFish {
+    DEEP_SEA_FISH(fishableFish {
         name = "Tiefseefisch"
         cleverName = "Abyssus piscis"
         rarity = Rarity.EPIC
@@ -347,7 +347,7 @@ enum class OverworldFishes(
         addCondition(WaterDepthCondition.fromRange(10..255))
     }),
 
-    STURMJAEGER(fishableFish {
+    STORM_HUNTER(fishableFish {
         name = "Sturmjäger"
         cleverName = "Venator tempestatis"
         rarity = Rarity.EPIC
@@ -356,7 +356,7 @@ enum class OverworldFishes(
         addCondition(WeatherTypeCondition.fromObject(WeatherType.THUNDER))
     }),
 
-    NEBELFORELLE(fishableFish {
+    MIST_TROUT(fishableFish {
         name = "Nebelforelle"
         cleverName = "Nebula salmo"
         rarity = Rarity.EPIC
@@ -378,7 +378,7 @@ enum class OverworldFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
     }),
 
-    GOLDFISCH(fishableFish {
+    GOLDFISH(fishableFish {
         name = "Goldfisch"
         cleverName = "Carassius auratus"
         rarity = Rarity.LEGENDARY
@@ -388,7 +388,7 @@ enum class OverworldFishes(
         addCondition(WeatherTypeCondition.fromObject(WeatherType.CLEAR))
     }),
 
-    PHANTOMFISCH(fishableFish {
+    PHANTOM_FISH(fishableFish {
         name = "Phantomfisch"
         cleverName = "Phantasma piscis"
         rarity = Rarity.LEGENDARY
@@ -402,7 +402,7 @@ enum class OverworldFishes(
     // MYTHIC
     // ========================================================================
 
-    SEELENFISCH(fishableFish {
+    SOUL_FISH(fishableFish {
         name = "Seelenfisch"
         cleverName = "Anima piscis"
         rarity = Rarity.MYTHIC
@@ -412,7 +412,7 @@ enum class OverworldFishes(
         addCondition(WeatherTypeCondition.fromObject(WeatherType.THUNDER))
     }),
 
-    URZEITFISCH(fishableFish {
+    ANCIENT_FISH(fishableFish {
         name = "Urzeitfisch"
         cleverName = "Antiquus piscis"
         rarity = Rarity.MYTHIC

@@ -11,7 +11,7 @@ enum class NetherFishes(
     override val fish: FishableFish,
     override val defaultFish: Boolean = false,
 ) : FishEntry {
-    LAVAFISCH(fishableFish {
+    LAVA_FISH(fishableFish {
         name = "Lavafisch"
         cleverName = "Ignis piscis"
         rarity = Rarity.COMMON
@@ -19,7 +19,7 @@ enum class NetherFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NETHER))
     }, true),
 
-    ASCHEFISCH(fishableFish {
+    ASH_FISH(fishableFish {
         name = "Aschefisch"
         cleverName = "Cinis piscis"
         rarity = Rarity.COMMON
@@ -27,7 +27,7 @@ enum class NetherFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NETHER))
     }, true),
 
-    GLUTFISCH(fishableFish {
+    EMBER_FISH(fishableFish {
         name = "Glutfisch"
         cleverName = "Candor piscis"
         rarity = Rarity.UNCOMMON
@@ -35,7 +35,7 @@ enum class NetherFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NETHER))
     }),
 
-    MAGMAFISCH(fishableFish {
+    MAGMA_FISH(fishableFish {
         name = "Magmafisch"
         cleverName = "Magma piscis"
         rarity = Rarity.UNCOMMON
@@ -43,7 +43,7 @@ enum class NetherFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NETHER))
     }),
 
-    NETHERFISCH(fishableFish {
+    NETHER_FISH(fishableFish {
         name = "Netherfisch"
         cleverName = "Infernus piscis"
         rarity = Rarity.RARE
@@ -51,7 +51,7 @@ enum class NetherFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NETHER))
     }),
 
-    SEELENFLAMME(fishableFish {
+    SOUL_FLAME(fishableFish {
         name = "Seelenflamme"
         cleverName = "Flamma animae"
         rarity = Rarity.RARE
@@ -59,7 +59,7 @@ enum class NetherFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NETHER))
     }),
 
-    KARMESINFISCH(fishableFish {
+    CRIMSON_FISH(fishableFish {
         name = "Karmesinfisch"
         cleverName = "Carminus piscis"
         rarity = Rarity.EPIC
@@ -67,7 +67,7 @@ enum class NetherFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NETHER))
     }),
 
-    WIRRFISCH(fishableFish {
+    WARPED_FISH(fishableFish {
         name = "Wirrfisch"
         cleverName = "Distortus piscis"
         rarity = Rarity.EPIC
@@ -75,7 +75,7 @@ enum class NetherFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NETHER))
     }),
 
-    NETHERKOENIG(fishableFish {
+    NETHER_KING(fishableFish {
         name = "Netherkönig"
         cleverName = "Rex infernus"
         rarity = Rarity.LEGENDARY
@@ -83,4 +83,3 @@ enum class NetherFishes(
         addCondition(EnvironmentCondition.fromObject(World.Environment.NETHER))
     });
 }
-
