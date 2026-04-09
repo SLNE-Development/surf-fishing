@@ -14,7 +14,7 @@ import net.kyori.adventure.text.Component.text
 
 object FishDialog {
     fun create(searchQuery: String? = null): Dialog = dialog {
-        var fishSequence = Fishes.entries.map { it.fish }.asSequence()
+        var fishSequence = Fishes.entries.asSequence().map { it.fish }
 
         if (searchQuery != null) {
             fishSequence = fishSequence.filter { fish ->

@@ -6,7 +6,6 @@ import dev.slne.surf.api.core.rarity.Rarity
 import dev.slne.surf.api.core.util.random
 import dev.slne.surf.fishing.fish.FishableFish
 import dev.slne.surf.fishing.fish.Fishes
-import dev.slne.surf.fishing.listener.FishingListener.rollRarity
 import dev.slne.surf.fishing.utils.mapRarity
 import dev.slne.surf.fishing.utils.selectRandom
 import org.bukkit.Location
@@ -73,7 +72,7 @@ object FishingListener : Listener {
 
         // If no conditions match at all, fall back to a random default fish
         if (conditionMatches.isEmpty()) {
-            return Fishes.entries.filter { it.defaultFish }.selectRandom().fish
+            return Fishes.defaultEntries.selectRandom().fish
         }
 
         // Stage 1: Roll the maximum allowed rarity tier for this catch attempt
