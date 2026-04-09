@@ -2,6 +2,7 @@
 
 package dev.slne.surf.fishing.fish
 
+import dev.slne.surf.api.core.rarity.Rarity
 import dev.slne.surf.fishing.condition.conditions.weather.WeatherTypeCondition
 import dev.slne.surf.fishing.utils.WeatherType
 import org.bukkit.Location
@@ -14,18 +15,21 @@ enum class Fishes(
     COD(fishableFish {
         name = "Kabeljau"
         cleverName = "Gadus morhua"
+        rarity = Rarity.COMMON
 
         itemStack(ItemType.COD) {}
     }, true),
     SALMON(fishableFish {
         name = "Lachs"
         cleverName = "Gadus Salmo"
+        rarity = Rarity.UNCOMMON
 
         itemStack(ItemType.SALMON) {}
     }, true),
     RAIN_FISH(fishableFish {
         name = "Regenfisch"
         cleverName = "Gadus Pluvia"
+        rarity = Rarity.RARE
 
         itemStack(ItemType.ACACIA_BOAT) {}
 
