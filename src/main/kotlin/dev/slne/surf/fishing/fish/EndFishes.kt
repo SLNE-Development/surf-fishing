@@ -3,8 +3,10 @@
 package dev.slne.surf.fishing.fish
 
 import dev.slne.surf.api.core.rarity.Rarity
+import dev.slne.surf.fishing.condition.conditions.BiomeCondition
 import dev.slne.surf.fishing.condition.conditions.EnvironmentCondition
 import org.bukkit.World
+import org.bukkit.block.Biome
 import org.bukkit.inventory.ItemType
 
 enum class EndFishes(
@@ -25,6 +27,7 @@ enum class EndFishes(
         rarity = Rarity.UNCOMMON
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.THE_END))
+        addCondition(BiomeCondition.fromObject(Biome.END_HIGHLANDS))
     }),
 
     VOID_FISH(fishableFish {
@@ -33,6 +36,7 @@ enum class EndFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.THE_END))
+        addCondition(BiomeCondition.fromObject(Biome.END_BARRENS))
     }),
 
     SHULKER_FISH(fishableFish {
@@ -41,6 +45,7 @@ enum class EndFishes(
         rarity = Rarity.EPIC
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.THE_END))
+        addCondition(BiomeCondition.fromObject(Biome.END_MIDLANDS))
     }),
 
     ENDER_DRAGON_FISH(fishableFish {
@@ -49,6 +54,7 @@ enum class EndFishes(
         rarity = Rarity.LEGENDARY
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.THE_END))
+        addCondition(BiomeCondition.fromObject(Biome.THE_END))
     }),
 
     END_KING(fishableFish {
@@ -57,5 +63,6 @@ enum class EndFishes(
         rarity = Rarity.MYTHIC
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.THE_END))
+        addCondition(BiomeCondition.fromObject(Biome.SMALL_END_ISLANDS))
     });
 }

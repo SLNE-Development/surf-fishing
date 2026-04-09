@@ -3,8 +3,10 @@
 package dev.slne.surf.fishing.fish
 
 import dev.slne.surf.api.core.rarity.Rarity
+import dev.slne.surf.fishing.condition.conditions.BiomeCondition
 import dev.slne.surf.fishing.condition.conditions.EnvironmentCondition
 import org.bukkit.World
+import org.bukkit.block.Biome
 import org.bukkit.inventory.ItemType
 
 enum class NetherFishes(
@@ -49,6 +51,7 @@ enum class NetherFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NETHER))
+        addCondition(BiomeCondition.fromObject(Biome.NETHER_WASTES))
     }),
 
     SOUL_FLAME(fishableFish {
@@ -57,6 +60,7 @@ enum class NetherFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NETHER))
+        addCondition(BiomeCondition.fromObject(Biome.SOUL_SAND_VALLEY))
     }),
 
     CRIMSON_FISH(fishableFish {
@@ -65,6 +69,7 @@ enum class NetherFishes(
         rarity = Rarity.EPIC
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NETHER))
+        addCondition(BiomeCondition.fromObject(Biome.CRIMSON_FOREST))
     }),
 
     WARPED_FISH(fishableFish {
@@ -73,6 +78,7 @@ enum class NetherFishes(
         rarity = Rarity.EPIC
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NETHER))
+        addCondition(BiomeCondition.fromObject(Biome.WARPED_FOREST))
     }),
 
     NETHER_KING(fishableFish {
@@ -81,5 +87,6 @@ enum class NetherFishes(
         rarity = Rarity.LEGENDARY
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NETHER))
+        addCondition(BiomeCondition.fromObject(Biome.BASALT_DELTAS))
     });
 }

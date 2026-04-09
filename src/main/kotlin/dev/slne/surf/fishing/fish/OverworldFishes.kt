@@ -3,6 +3,7 @@
 package dev.slne.surf.fishing.fish
 
 import dev.slne.surf.api.core.rarity.Rarity
+import dev.slne.surf.fishing.condition.conditions.BiomeCondition
 import dev.slne.surf.fishing.condition.conditions.EnvironmentCondition
 import dev.slne.surf.fishing.condition.conditions.HumidityCondition
 import dev.slne.surf.fishing.condition.conditions.TemperatureCondition
@@ -14,6 +15,7 @@ import dev.slne.surf.fishing.utils.Humidity
 import dev.slne.surf.fishing.utils.Temperature
 import dev.slne.surf.fishing.utils.WeatherType
 import org.bukkit.World
+import org.bukkit.block.Biome
 import org.bukkit.inventory.ItemType
 
 enum class OverworldFishes(
@@ -91,6 +93,7 @@ enum class OverworldFishes(
         rarity = Rarity.COMMON
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.RIVER))
         addCondition(DayCondition.fromObject(true))
         addCondition(TemperatureCondition.fromObject(Temperature.TEMPERATE))
     }),
@@ -101,6 +104,7 @@ enum class OverworldFishes(
         rarity = Rarity.COMMON
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.SWAMP))
         addCondition(NightCondition.fromObject(true))
     }),
 
@@ -213,6 +217,7 @@ enum class OverworldFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.WARM_OCEAN))
     }),
 
     PIKE(fishableFish {
@@ -221,6 +226,7 @@ enum class OverworldFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.RIVER))
         addCondition(NightCondition.fromObject(true))
     }),
 
@@ -230,6 +236,7 @@ enum class OverworldFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.OCEAN))
     }),
 
     TURBOT(fishableFish {
@@ -238,6 +245,7 @@ enum class OverworldFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.COLD_OCEAN))
     }),
 
     HALIBUT(fishableFish {
@@ -246,6 +254,7 @@ enum class OverworldFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.FROZEN_OCEAN))
         addCondition(TemperatureCondition.fromObject(Temperature.COLD))
     }),
 
@@ -255,6 +264,7 @@ enum class OverworldFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.DEEP_OCEAN))
         addCondition(NightCondition.fromObject(true))
     }),
 
@@ -264,6 +274,7 @@ enum class OverworldFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.LUKEWARM_OCEAN))
         addCondition(DayCondition.fromObject(true))
     }),
 
@@ -273,6 +284,7 @@ enum class OverworldFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.WARM_OCEAN))
         addCondition(TemperatureCondition.fromObject(Temperature.WARM))
     }),
 
@@ -282,6 +294,7 @@ enum class OverworldFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.DESERT))
         addCondition(TemperatureCondition.fromObject(Temperature.HOT))
         addCondition(HumidityCondition.fromObject(Humidity.ARID))
     }),
@@ -292,6 +305,7 @@ enum class OverworldFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.WARM_OCEAN))
         addCondition(TemperatureCondition.fromObject(Temperature.WARM))
         addCondition(HumidityCondition.fromObject(Humidity.HUMID))
     }),
@@ -302,6 +316,7 @@ enum class OverworldFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.FROZEN_RIVER))
         addCondition(TemperatureCondition.fromObject(Temperature.FREEZING))
     }),
 
@@ -311,6 +326,7 @@ enum class OverworldFishes(
         rarity = Rarity.RARE
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.JUNGLE))
         addCondition(TemperatureCondition.fromObject(Temperature.WARM))
         addCondition(HumidityCondition.fromObject(Humidity.WET))
     }),
@@ -344,6 +360,7 @@ enum class OverworldFishes(
         rarity = Rarity.EPIC
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.DEEP_OCEAN))
         addCondition(WaterDepthCondition.fromRange(10..255))
     }),
 
@@ -376,6 +393,7 @@ enum class OverworldFishes(
         rarity = Rarity.LEGENDARY
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.DEEP_OCEAN))
     }),
 
     GOLDFISH(fishableFish {
@@ -384,6 +402,7 @@ enum class OverworldFishes(
         rarity = Rarity.LEGENDARY
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.RIVER))
         addCondition(DayCondition.fromObject(true))
         addCondition(WeatherTypeCondition.fromObject(WeatherType.CLEAR))
     }),
@@ -394,6 +413,7 @@ enum class OverworldFishes(
         rarity = Rarity.LEGENDARY
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.MUSHROOM_FIELDS))
         addCondition(NightCondition.fromObject(true))
         addCondition(WeatherTypeCondition.fromObject(WeatherType.THUNDER))
     }),
@@ -408,6 +428,7 @@ enum class OverworldFishes(
         rarity = Rarity.MYTHIC
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.DEEP_DARK))
         addCondition(NightCondition.fromObject(true))
         addCondition(WeatherTypeCondition.fromObject(WeatherType.THUNDER))
     }),
@@ -418,6 +439,7 @@ enum class OverworldFishes(
         rarity = Rarity.MYTHIC
         itemStack(ItemType.COD) {}
         addCondition(EnvironmentCondition.fromObject(World.Environment.NORMAL))
+        addCondition(BiomeCondition.fromObject(Biome.DEEP_OCEAN))
         addCondition(WaterDepthCondition.fromRange(20..255))
     });
 }
