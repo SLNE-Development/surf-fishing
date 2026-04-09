@@ -5,7 +5,8 @@ import dev.jorel.commandapi.kotlindsl.getValue
 import dev.jorel.commandapi.kotlindsl.greedyStringArgument
 import dev.jorel.commandapi.kotlindsl.playerExecutor
 import dev.jorel.commandapi.kotlindsl.subcommand
-import dev.slne.surf.fishing.dialog.FishDialog
+import dev.slne.surf.fishing.dialog.info.FishDialog
+import dev.slne.surf.fishing.dialog.info.FishDialogData
 import dev.slne.surf.fishing.utils.PermissionRegistry
 
 fun CommandAPICommand.infoCommand() = subcommand("info") {
@@ -16,6 +17,7 @@ fun CommandAPICommand.infoCommand() = subcommand("info") {
     playerExecutor { player, arguments ->
         val searchQuery: String? by arguments
 
-        player.showDialog(FishDialog.create(searchQuery))
+        val data = FishDialogData(searchQuery = searchQuery)
+        player.showDialog(FishDialog.create(data))
     }
 }

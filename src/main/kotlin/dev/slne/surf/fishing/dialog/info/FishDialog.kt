@@ -1,12 +1,13 @@
 @file:Suppress("UnstableApiUsage")
 
-package dev.slne.surf.fishing.dialog
+package dev.slne.surf.fishing.dialog.info
 
 import dev.slne.surf.api.core.messages.adventure.plain
 import dev.slne.surf.api.paper.dialog.base
 import dev.slne.surf.api.paper.dialog.builder.actionButton
 import dev.slne.surf.api.paper.dialog.dialog
 import dev.slne.surf.api.paper.dialog.type
+import dev.slne.surf.fishing.dialog.FishInfoDialog
 import dev.slne.surf.fishing.fish.FishableFish
 import dev.slne.surf.fishing.fish.Fishes
 import io.papermc.paper.dialog.Dialog
